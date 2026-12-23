@@ -9,6 +9,10 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
     
+    # Use /tmp for writable folders on Vercel (read-only filesystem)
+    if os.environ.get('VERCEL'):
+        app.config['UPLOAD_FOLDER'] = '/tmp/uploads'
+    
     # Initialize extension bindings
     db.init_app(app)
     login_manager.init_app(app)
