@@ -1,2 +1,12 @@
+[project]
+name = "trekking-management-system"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flask",
+    # paste every other package from your requirements.txt here
+    # e.g., "flask-sqlalchemy", "flask-login", "python-dotenv", etc.
+]
+
 [tool.vercel]
 entrypoint = "run:app"
